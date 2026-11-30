@@ -62,7 +62,6 @@
 #l5-cal .ev-time{display:block;font-size:10.8px;font-weight:600;color:var(--ec,var(--soft));line-height:1.3;margin-top:2px}
 #l5-cal .ev.off{background:#e8eaed}
 #l5-cal .ev.off .ev-name{color:var(--soft);font-weight:600}
-#l5-cal .tag-tentative{display:inline-block;font-size:8.5px;font-weight:700;letter-spacing:.03em;background:#d97706;color:#fff;border-radius:3px;padding:1px 4px;margin-left:4px;vertical-align:1px}
 
 #l5-cal .e-bbs{--ec:var(--c-bbs);--eb:#fdf2f8}
 #l5-cal .e-colorado{--ec:var(--c-colorado);--eb:#fffbeb}
@@ -100,7 +99,6 @@
   #l5-cal .ev{padding:2px 3px;border-left-width:2.5px}
   #l5-cal .ev-name{font-size:8.3px;line-height:1.15}
   #l5-cal .ev-sub,#l5-cal .ev-time{font-size:7.3px}
-  #l5-cal .tag-tentative{font-size:6.5px;padding:0 3px}
 }
 </style>
 </head>
@@ -152,7 +150,7 @@
   <div class="l5-main" id="monthsWrap"></div>
 
   <div class="l5-foot">
-    Last updated November 23, 2026.
+    Last updated November 30, 2026.
   </div>
 </div>
 
@@ -339,7 +337,6 @@ function renderMonth(year, monthIndex, label, note){
       const programCls = e.program === 'special' ? ('oneoff-'+oneoffColor[e.name]) : e.program;
       const cls = 'ev e-'+programCls+(e.status==='off'?' off':'');
       let nameLine = esc(e.name);
-      if(e.status==='tentative') nameLine += '<span class="tag-tentative">TENTATIVE</span>';
       html += '<div class="'+cls+'"><span class="ev-name">'+nameLine+'</span>';
       if(e.sub) html += '<span class="ev-sub">'+esc(e.sub)+'</span>';
       if(e.start) html += '<span class="ev-time">'+formatEventTime(e)+'</span>';
@@ -355,7 +352,7 @@ function renderMonth(year, monthIndex, label, note){
   return html;
 }
 function renderAll(){
-  document.getElementById('monthsWrap').innerHTML = renderMonth(2026, 10, 'November 2026') + renderMonth(2026, 11, 'December 2026');
+  document.getElementById('monthsWrap').innerHTML = renderMonth(2026, 11, 'December 2026');
 }
 renderAll();
 document.querySelectorAll('.tz-btn').forEach(btn => {
